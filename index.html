@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">Hello World! </h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html><!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Running Text - Perkenalan Diri</title>
+  <style>
+    :root{
+      --bg:#0f172a;
+      --card:#0b1220;
+      --accent:#06b6d4;
+      --text:#e6eef6;
+      --muted:#9fb0c6;
+      --height:64px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg), #021025 120%);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .card{
+      width:100%;
+      max-width:1000px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      box-shadow:0 6px 30px rgba(2,6,23,0.7);
+      padding:18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .ticker-wrap{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      height:var(--height);
+      overflow:hidden;
+      border-radius:10px;
+      background:linear-gradient(90deg, rgba(6,182,212,0.06), rgba(255,255,255,0.01));
+      border:1px solid rgba(11,27,35,0.35);
+      padding:8px 12px;
+    }
+
+    /* optional avatar left */
+    .avatar{
+      flex:0 0 auto;
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      overflow:hidden;
+      display:inline-block;
+      border:2px solid rgba(255,255,255,0.06);
+    }
+    .avatar img{width:100%; height:100%; object-fit:cover; display:block}
+
+    /* the visible window */
+    .ticker{
+      position:relative;
+      flex:1 1 auto;
+      min-width:0; /* important for truncation in flexbox */
+      height:48px;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+    }
+
+    /* the long moving track */
+    .ticker__track{
+      display:inline-flex;
+      white-space:nowrap;
+      will-change:transform;
+      /* animation defined below */
+      animation: scroll-left 18s linear infinite;
+      gap:48px;
+      padding-left:6px;
+      align-items:center;
+    }
+
+    /* duplicate items (for seamless loop) */
+    .ticker__item{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-size:17px;
+      color:var(--text);
+      line-height:1;
+    }
+    .ticker__item .role{color:var(--muted); margin-left:6px; font-size:14px}
+
+    /* pause animation on hover (accessibility) */
+    .ticker:hover .ticker__track,
+    .ticker:focus-within .ticker__track {
+      animation-play-state:paused;
+    }
+
+    /* keyframes: move the entire track from right to left */
+    @keyframes scroll-left{
+      0%{ transform: translateX(0%); }
+      100%{ transform: translateX(-50%); } /* we duplicate content so -50% gives smooth loop */
+    }
+
+    /* small accessibility controls area */
+    .controls{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      margin-top:12px;
+    }
+    .btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--text);
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    .note{ color:var(--muted); font-size:13px; margin-top:10px }
+    @media (max-width:520px){
+      .ticker__item{font-size:15px}
+      .avatar{width:40px;height:40px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="region" aria-label="Perkenalan diri berjalan">
+    <div class="ticker-wrap">
+      <!-- Avatar: ganti src dengan foto Anda (opsional) -->
+      <div class="avatar" aria-hidden="true">
+        <img src="https://via.placeholder.com/150" alt="Foto profil (ubah src)">
+      </div>
+
+      <div class="ticker" tabindex="0">
+        <!-- Untuk loop mulus, tempatkan isi dua kali di .ticker__track -->
+        <div class="ticker__track" aria-hidden="false">
+          <div class="ticker__item">
+            <strong>Halo — Saya: <span class="name">M. Ikhsanul Akbar</span></strong>
+            <span class="role">• Web Developer & Student</span>
+            <span class="role">• Hobi: Coding, Fotografi</span>
+            <span class="role">• Bahasa: Indonesia, Inggris</span>
+            <span class="role">• Kontak: email@contoh.com</span>
+          </div>
+
+          <!-- copy isi lagi untuk membuat loop seamless -->
+          <div class="ticker__item">
+            <strong>Halo — Saya: <span class="name">M. Ikhsanul Akbar</span></strong>
+            <span class="role">• Web Developer & Student</span>
+            <span class="role">• Hobi:Main bola</span>
+            <span class="role">• Asal:Pekanbaru,Riau</span>
+            <span class="role">• Sekolah:Sman 14 Pekanbaru</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" aria-hidden="false">
+      <button class="btn" id="speedDown" title="Perlambat">«</button>
+      <button class="btn" id="speedUp" title="Percepat">»</button>
+      <button class="btn" id="togglePause" title="Jeda / Putar">Jeda</button>
+      <div style="flex:1"></div>
+      <small class="note">Arahkan kursor di atas teks untuk menjeda (atau tekan Tab lalu Space/Enter).</small>
+    </div>
+  </div>
+
+  <script>
+    // Simple controls to change animation-duration and pause/resume
+    const track = document.querySelector('.ticker__track');
+    const btnUp = document.getElementById('speedUp');
+    const btnDown = document.getElementById('speedDown');
+    const btnPause = document.getElementById('togglePause');
+
+    // current duration (seconds) — smaller = faster
+    let duration = 18;
+    function applyDuration() {
+      track.style.animation = `scroll-left ${duration}s linear infinite`;
+    }
+    applyDuration();
+
+    btnUp.addEventListener('click',()=>{
+      if(duration > 6) duration -= 2;
+      applyDuration();
+    });
+    btnDown.addEventListener('click',()=>{
+      if(duration < 60) duration += 2;
+      applyDuration();
+    });
+
+    let paused = false;
+    btnPause.addEventListener('click', ()=>{
+      paused = !paused;
+      track.style.animationPlayState = paused ? 'paused' : 'running';
+      btnPause.textContent = paused ? 'Putar' : 'Jeda';
+    });
+
+    // Accessibility: allow keyboard to toggle pause
+    btnPause.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        btnPause.click();
+      }
+    });
+  </script>
+</body>Nama:M.Ikhsanul Akbar
+       Hobi:Main bola
+       Asal:Pekanbaru,Riau
+       Sekolah:Sman 14 Pekanbaru
+       <br></br>
+       <div><a href="https://www.instagram.com/lkhsnl_?igsh=MWtvN3B3bWVsaDd1OQ=="target="_blank">Kunjungi instagram saya</a></div>
+</html>
